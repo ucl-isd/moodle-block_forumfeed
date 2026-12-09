@@ -240,7 +240,7 @@ class block_forumfeed extends block_base {
      * @param stdClass $data
      */
     public function forum_post($data): stdClass {
-        global $DB;
+        global $OUTPUT;
 
         $template = new stdClass();
         // Course.
@@ -264,9 +264,12 @@ class block_forumfeed extends block_base {
 
         // Post author.
         $user = core_user::get_user($data->userid);
-        $userpicture = new user_picture($user);
-        $userpicture->size = 100;
-        $template->img = $userpicture->get_url($this->page)->out(false);
+        $template->userpicture = $OUTPUT->user_picture($user, [
+            'size' => 50,
+            'link' => false,
+            'alttext' => false,
+            'class' => 'userpicture rounded-circle',
+        ]);
         $template->username = fullname($user);
 
         // Role tag.

@@ -18,7 +18,7 @@
     {
         "course": "My ace course",
         "forum": "My ace forum",
-        "img": "https://randomuser.me/api/portraits/women/71.jpg",
+        "userpicture": "<span class=\"userinitials size-50\">JD</span>",
         "username": "My ace forum",
         "role": "Teacher",
         "url": "moodlecourse?id=foo",
@@ -32,13 +32,13 @@
 <div class="forum-feed-card position-relative d-flex flex-column p-3 h-100">
     {{! Poster details. }}
     <div class="d-flex">
-        <div class="bg-cover rounded-circle bg-light mr-2 flex-shrink-0"
-        style="width: 3rem; height: 3rem; background-image: url('{{{img}}}');
-        "></div>
+        <div class="me-2 flex-shrink-0" style="width: 50px; height: 50px;" aria-hidden="true">
+            {{{userpicture}}}
+        </div>
         <div class="small">
             <div>
                 {{#role}}
-                <span class="badge badge-dark">{{ role }}</span>
+                <span class="badge rounded-pill bg-dark text-white">{{ role }}</span>
                 {{/role}}
                 {{username}}
             </div>
@@ -52,21 +52,21 @@
     {{! Popular tag. }}
     {{#popular}}
     <div class="pt-2">
-        <span class="badge badge-success"><i class="fa-solid fa-arrow-trend-up mr-1"></i> {{#str}} popular, block_forumfeed {{/str}}</span>
+        <span class="badge rounded-pill bg-success text-white"><i class="fa-solid fa-arrow-trend-up me-1"></i> {{#str}} popular, block_forumfeed {{/str}}</span>
         <span class="small"> {{#str}} poststhisweek, block_forumfeed, {{.}} {{/str}}</span>
     </div>
     {{/popular}}
 
     {{! Forum post link. }}
     <div class="py-2">
-        <a class="line-clamp-2 font-weight-bold stretched-link" href="{{ url }}">{{ title }}</a>
+        <a class="line-clamp-2 stretched-link" href="{{ url }}">{{ title }}</a>
     </div>
 
-    {{! Forum post breadcrumb. }}
+    {{! Course. }}
     <div class="mt-auto d-flex align-items-center small text-muted ">
-        <div class="rounded-circle bg-cover flex-shrink-0 mr-2 bg-light"
+        <div class="rounded-circle bg-cover flex-shrink-0 me-2 bg-light"
         style="background-image: url({{courseimage}}); height: 2rem; width: 2rem;"></div>
-        <div class="line-clamp-2">{{forum}}</div>
+        <div class="line-clamp-2">{{course}}</div>
     </div>
 
 </div>

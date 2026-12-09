@@ -39,11 +39,11 @@
         <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
     </div>
 {{/post}}
-</div>
 
-{{! Link to all forum posts by user. }}
-<div class="text-right mt-3">
-    <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="h5 font-weight-bold text-dark">
-        <i class="fa-solid fa-circle-arrow-right mr-2" aria-hidden="true"></i>{{#str}} viewyourforumposts,  block_forumfeed {{/str}}
-    </a>
+    {{! Link to all forum posts by user. }}
+    <div class="col-12 text-end mt-2 me-3">
+        <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="h6 link-primary">
+            <i class="fa-solid fa-circle-arrow-right me-2" aria-hidden="true"></i>{{#str}} viewyourforumposts,  block_forumfeed {{/str}}
+        </a>
+    </div>
 </div>
