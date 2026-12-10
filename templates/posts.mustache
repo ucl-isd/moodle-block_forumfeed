@@ -12,14 +12,20 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template blocks_forumfeed/posts
+    @template block_forumfeed/posts
 
     Example context (json):
     {
-        "popular": false,
         "post": [
             {
-                "course": "My ace course"
+                "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+                "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+                "username": "Jane Doe",
+                "role": "Teacher",
+                "url": "/mod/forum/discuss.php?d=1#p1",
+                "title": "My forum post title",
+                "date": "6:30pm - 13th October",
+                "popular": 3
             }
         ]
     }

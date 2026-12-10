@@ -12,61 +12,60 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template blocks_forumfeed/post
+    @template block_forumfeed/post
 
     Example context (json):
     {
-        "course": "My ace course",
-        "forum": "My ace forum",
-        "userpicture": "<span class=\"userinitials size-50\">JD</span>",
-        "username": "My ace forum",
+        "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+        "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+        "username": "Jane Doe",
         "role": "Teacher",
-        "url": "moodlecourse?id=foo",
+        "url": "/mod/forum/discuss.php?d=1#p1",
         "title": "My forum post title",
         "date": "6:30pm - 13th October",
-        "popular": true,
-        "poststhisweek": "3"
+        "popular": 3
     }
 
 }}
-<div class="forum-feed-card position-relative d-flex flex-column p-3 h-100">
-    {{! Poster details. }}
-    <div class="d-flex">
-        <div class="me-2 flex-shrink-0" style="width: 50px; height: 50px;" aria-hidden="true">
+<div class="forum-feed-card position-relative d-flex flex-column h-100">
+    {{! Poster. }}
+    <div class="overflow-hidden bg-light" style="height: 140px;">
+        <div class="forum-feed-card-image bg-cover h-100"
+            {{#courseimage}}style="background-image: url({{courseimage}});"{{/courseimage}}></div>
+    </div>
+    {{! Avatar and user details. }}
+    <div class="d-flex px-3">
+        <div class="forum-feed-card-avatar me-2 flex-shrink-0"
+            style="width: 64px; height: 64px; margin-top: -32px;" aria-hidden="true">
             {{{userpicture}}}
         </div>
-        <div class="small">
-            <div>
-                {{#role}}
-                <span class="badge rounded-pill bg-dark text-white">{{ role }}</span>
-                {{/role}}
-                {{username}}
-            </div>
-
-            <div>
-                <span class="timedate">{{{date}}}</span>
-            </div>
+        <div class="pt-1">
+            <span class="small">{{username}}</span>
+            {{#role}}
+                <span class="badge rounded-pill bg-primary text-white">{{ role }}</span>
+            {{/role}}
         </div>
     </div>
 
-    {{! Popular tag. }}
-    {{#popular}}
-    <div class="pt-2">
-        <span class="badge rounded-pill bg-success text-white"><i class="fa-solid fa-arrow-trend-up me-1"></i> {{#str}} popular, block_forumfeed {{/str}}</span>
-        <span class="small"> {{#str}} poststhisweek, block_forumfeed, {{.}} {{/str}}</span>
-    </div>
-    {{/popular}}
+    <div class="p-3 pt-2">
+        {{! Popular tag. }}
+        {{#popular}}
+        <div class="pt-2">
+            <span class="badge rounded-pill bg-success text-white">
+                <i class="fa-solid fa-arrow-trend-up me-1" aria-hidden="true"></i>
+                {{#str}} popular, block_forumfeed {{/str}}
+            </span>
+            <span class="small"> {{#str}} poststhisweek, block_forumfeed, {{.}} {{/str}}</span>
+        </div>
+        {{/popular}}
 
-    {{! Forum post link. }}
-    <div class="py-2">
-        <a class="line-clamp-2 stretched-link" href="{{ url }}">{{ title }}</a>
-    </div>
+        {{! Forum post link. }}
+        <div class="py-1">
+            <a class="line-clamp-2 stretched-link" href="{{ url }}">{{ title }}</a>
+        </div>
 
-    {{! Course. }}
-    <div class="mt-auto d-flex align-items-center small text-muted ">
-        <div class="rounded-circle bg-cover flex-shrink-0 me-2 bg-light"
-        style="background-image: url({{courseimage}}); height: 2rem; width: 2rem;"></div>
-        <div class="line-clamp-2">{{course}}</div>
+        <div>
+            <span class="small timedate">{{{date}}}</span>
+        </div>
     </div>
-
 </div>

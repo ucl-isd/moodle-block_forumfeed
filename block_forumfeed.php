@@ -95,16 +95,15 @@ class block_forumfeed extends block_base {
 
         if ($courses = enrol_get_users_courses($USER->id, true, 'id')) {
             // Convert courses ids into a string separated by commas.
-            $courseids = array_map(function($item) {
+            $courseids = array_map(function ($item) {
                 return $item->id;
             }, $courses);
 
-            list($incourses, $params) = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
+            [$incourses, $params] = $DB->get_in_or_equal($courseids, SQL_PARAMS_NAMED);
             $now = \core\di::get(\core\clock::class)->time();
 
             // Get the discussions visible to this user.
-            $sql = "SELECT fd.id AS discussionid, fd.groupid, c.id AS courseid,
-                           f.id as forumid, cm.id AS cmid
+            $sql = "SELECT fd.id AS discussionid, fd.groupid, c.id AS courseid, cm.id AS cmid
                       FROM {forum} f
                       JOIN {course} c ON f.course = c.id
                       JOIN {forum_discussions} fd ON f.id = fd.forum
@@ -120,17 +119,19 @@ class block_forumfeed extends block_base {
             // the current user or the discussion is not visible due to group
             // restrictions.
             $visiblediscussions = array_filter(
-                    $DB->get_records_sql($sql, $params),
-                    function ($item) {
-                        global $USER;
-                        $cm = get_fast_modinfo($item->courseid, $USER->id)->get_cm($item->cmid);
-                        $context = context_module::instance($cm->id);
+                $DB->get_records_sql($sql, $params),
+                function ($item) {
+                    global $USER;
+                    $cm = get_fast_modinfo($item->courseid, $USER->id)->get_cm($item->cmid);
+                    $context = context_module::instance($cm->id);
 
-                        return $cm->uservisible && (($item->groupid == -1) ||
-                                groups_is_member($item->groupid) ||
-                                has_capability('moodle/site:accessallgroups',
-                                        $context));
-                    }
+                    return $cm->uservisible && (($item->groupid == -1) ||
+                            groups_is_member($item->groupid) ||
+                            has_capability(
+                                'moodle/site:accessallgroups',
+                                $context
+                            ));
+                }
             );
 
             if (count($visiblediscussions) === 0) {
@@ -138,7 +139,7 @@ class block_forumfeed extends block_base {
             }
 
             // Convert visible discussions into array of discussion IDs.
-            $visiblediscussions = array_map(function($item) {
+            $visiblediscussions = array_map(function ($item) {
                 return $item->discussionid;
             }, $visiblediscussions);
 
@@ -166,19 +167,18 @@ class block_forumfeed extends block_base {
     public function popular_post(array $visiblediscussions): ?stdClass {
         global $DB;
 
-        list($indiscussions, $params) = $DB->get_in_or_equal($visiblediscussions, SQL_PARAMS_NAMED);
+        [$indiscussions, $params] = $DB->get_in_or_equal($visiblediscussions, SQL_PARAMS_NAMED);
 
         // Most popular discussion this week.  Find the discussion with the
         // highest number of replies this week.
-        $sql = "SELECT fd.id AS discussionid, fd.forum AS forumid,
-                       COUNT(p.id) AS poststhisweek
+        $sql = "SELECT fd.id AS discussionid, COUNT(p.id) AS poststhisweek
                   FROM {forum} f
                        JOIN {course} c ON f.course = c.id
                        JOIN {forum_discussions} fd ON f.id = fd.forum
                        JOIN {forum_posts} p ON fd.id = p.discussion
                  WHERE p.modified > {$this->sevendaysago}
                        AND fd.id {$indiscussions}
-              GROUP BY fd.id, fd.forum
+              GROUP BY fd.id
               ORDER BY COUNT(p.id) DESC
                  LIMIT 1";
         $record = $DB->get_record_sql($sql, $params);
@@ -188,8 +188,7 @@ class block_forumfeed extends block_base {
             $poststhisweek = $record->poststhisweek; // Count of replies this week.
 
             // Fetch the data for the most popular discussion this week.
-            $sql = "SELECT p.*, c.id AS courseid, c.fullname AS coursename,
-                            f.name AS forum, fd.name AS discussions
+            $sql = "SELECT p.id, p.discussion, p.userid, p.subject, p.modified, c.id AS courseid
                         FROM {forum} f
                             JOIN {course} c ON f.course = c.id
                             JOIN {forum_discussions} fd ON f.id = fd.forum
@@ -213,15 +212,16 @@ class block_forumfeed extends block_base {
     public function recent_posts(array $visiblediscussions): array {
         global $DB, $USER;
 
-        list($indiscussions, $params) = $DB->get_in_or_equal($visiblediscussions, SQL_PARAMS_NAMED);
+        [$indiscussions, $params] = $DB->get_in_or_equal($visiblediscussions, SQL_PARAMS_NAMED);
 
         // Most recent posts.
         $sql = "SELECT
-                p.*,
-                c.id AS courseid,
-                c.fullname AS coursename,
-                f.name AS forum,
-                fd.name AS discussions
+                p.id,
+                p.discussion,
+                p.userid,
+                p.subject,
+                p.modified,
+                c.id AS courseid
                 FROM {forum} f
                     JOIN {course} c ON f.course = c.id
                     JOIN {forum_discussions} fd ON f.id = fd.forum
@@ -244,20 +244,17 @@ class block_forumfeed extends block_base {
 
         $template = new stdClass();
         // Course.
-        $template->course = $data->coursename;
         $course = new stdClass();
         $course->id = $data->courseid;
         $template->courseimage = course_summary_exporter::get_course_image($course);
-
-        // Forum.
-        $template->forum = $data->forum;
 
         // Post.
         $template->title = str_replace("Re: ", "", $data->subject);
         $template->date = $this->human_readable_time($data->modified);
 
         // URL with # appended.
-        $template->url = new moodle_url('/mod/forum/discuss.php',
+        $template->url = new moodle_url(
+            '/mod/forum/discuss.php',
             ['d' => $data->discussion],
             'p' . $data->id
         );
@@ -265,7 +262,7 @@ class block_forumfeed extends block_base {
         // Post author.
         $user = core_user::get_user($data->userid);
         $template->userpicture = $OUTPUT->user_picture($user, [
-            'size' => 50,
+            'size' => 64,
             'link' => false,
             'alttext' => false,
             'class' => 'userpicture rounded-circle',
