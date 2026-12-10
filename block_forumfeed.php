@@ -272,6 +272,16 @@ class block_forumfeed extends block_base {
         // Role tag.
         $template->role = $this->user_role($data->courseid, $user);
 
+        // Author context included in the accessible name of the post link.
+        if ($template->role) {
+            $author = new stdClass();
+            $author->username = $template->username;
+            $author->role = $template->role;
+            $template->linkauthor = get_string('postlinkauthorwithrole', 'block_forumfeed', $author);
+        } else {
+            $template->linkauthor = get_string('postlinkauthor', 'block_forumfeed', $template->username);
+        }
+
         // For popular discussion.
         if (property_exists($data, 'poststhisweek')) {
             $template->popular = $data->poststhisweek;

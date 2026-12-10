@@ -27,4 +27,6 @@ $string['description'] = 'Aktuelle und beliebte Forenbeiträge zu Ihren Kursen.'
 $string['forumfeed:myaddinstance'] = 'Neuen Block \'Forumaktivität\' im Dashboard hinzufügen';
 $string['pluginname'] = 'Forumaktivität';
 $string['popular'] = 'Beliebt';
+$string['postlinkauthor'] = 'von {$a}';
+$string['postlinkauthorwithrole'] = 'von {$a->username}, {$a->role}';
 $string['poststhisweek'] = '{$a} Beiträge diese Woche';

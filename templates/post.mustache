@@ -61,7 +61,10 @@
 
         {{! Forum post link. }}
         <div class="py-1">
-            <a class="line-clamp-2 stretched-link" href="{{ url }}">{{ title }}</a>
+            <a class="line-clamp-2 stretched-link" href="{{ url }}">
+                {{ title }}
+                <span class="visually-hidden">{{ linkauthor }}</span>
+            </a>
         </div>
 
         <div>
