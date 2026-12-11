@@ -1,0 +1,14 @@
+.block_forumfeed {
+    .bg-cover {
+        background-size: cover;
+        background-position: center;
+    }
+
+    .forum-feed-card-avatar {
+        img,
+        .userinitials {
+            width: 100%;
+            height: 100%;
+        }
+    }
+}

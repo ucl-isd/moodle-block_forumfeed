@@ -12,14 +12,20 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template blocks_forumfeed/posts
+    @template block_forumfeed/posts
 
     Example context (json):
     {
-        "popular": false,
         "post": [
             {
-                "course": "My ace course"
+                "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+                "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+                "username": "Jane Doe",
+                "role": "Teacher",
+                "url": "/mod/forum/discuss.php?d=1#p1",
+                "title": "My forum post title",
+                "date": "6:30pm - 13th October",
+                "popular": 3
             }
         ]
     }
@@ -39,11 +45,11 @@
         <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
     </div>
 {{/post}}
-</div>
 
-{{! Link to all forum posts by user. }}
-<div class="text-right mt-3">
-    <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="h5 font-weight-bold text-dark">
-        <i class="fa-solid fa-circle-arrow-right mr-2" aria-hidden="true"></i>{{#str}} viewyourforumposts,  block_forumfeed {{/str}}
-    </a>
+    {{! Link to all forum posts by user. }}
+    <div class="col-12 text-end mt-2 me-3">
+        <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="h6 link-primary">
+            <i class="fa-solid fa-circle-arrow-right me-2" aria-hidden="true"></i>{{#str}} viewyourforumposts,  block_forumfeed {{/str}}
+        </a>
+    </div>
 </div>
