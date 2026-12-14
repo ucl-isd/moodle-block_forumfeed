@@ -1,10 +1,7 @@
 @block @block_forumfeed
+Feature: Forum activity respects discussion display periods
 
-Feature: Ensure discussion's display period settings are respected
-
-  Scenario: Ensure the student does not see discussions with "Display start" in
-    the future or "Display end" in the past
-
+  Scenario: Students only see discussions within their display period
     Given the following "users" exist:
       | username | firstname | lastname | email                |
       | student1 | Student   | One      | student1@example.com |
@@ -27,7 +24,7 @@ Feature: Ensure discussion's display period settings are respected
     And the following "blocks" exist:
       | blockname | contextlevel | reference | pagetypepattern | defaultregion |
       | forumfeed | System       | 1         | my-index        | side-post     |
-    And I log in as "student1"
-    Then I should see "Discussion no restriction"
-    But I should not see "Discussion not yet visible"
-    And I should not see "Discussion no longer visible"
+    When I log in as "student1"
+    Then I should see "Discussion no restriction" in the "Forum activity" "block"
+    And I should not see "Discussion not yet visible" in the "Forum activity" "block"
+    And I should not see "Discussion no longer visible" in the "Forum activity" "block"

@@ -188,7 +188,7 @@ class block_forumfeed extends block_base {
             $poststhisweek = $record->poststhisweek; // Count of replies this week.
 
             // Fetch the data for the most popular discussion this week.
-            $sql = "SELECT p.id, p.discussion, p.userid, p.subject, p.modified, c.id AS courseid
+            $sql = "SELECT p.id, p.discussion, p.userid, p.subject, p.modified, c.id AS courseid, c.fullname AS coursename
                         FROM {forum} f
                             JOIN {course} c ON f.course = c.id
                             JOIN {forum_discussions} fd ON f.id = fd.forum
@@ -221,7 +221,8 @@ class block_forumfeed extends block_base {
                 p.userid,
                 p.subject,
                 p.modified,
-                c.id AS courseid
+                c.id AS courseid,
+                c.fullname AS coursename
                 FROM {forum} f
                     JOIN {course} c ON f.course = c.id
                     JOIN {forum_discussions} fd ON f.id = fd.forum
@@ -230,7 +231,7 @@ class block_forumfeed extends block_base {
                     AND p.userid != " . $USER->id . "
                     AND fd.id {$indiscussions}
                 ORDER BY p.modified DESC
-                LIMIT 6";
+                LIMIT 4";
         return $DB->get_records_sql($sql, $params);
     }
 
@@ -243,10 +244,9 @@ class block_forumfeed extends block_base {
         global $OUTPUT;
 
         $template = new stdClass();
-        // Course.
-        $course = new stdClass();
-        $course->id = $data->courseid;
-        $template->courseimage = course_summary_exporter::get_course_image($course);
+        $template->coursename = format_string($data->coursename, true, [
+            'context' => context_course::instance($data->courseid),
+        ]);
 
         // Post.
         $template->title = str_replace("Re: ", "", $data->subject);
@@ -284,8 +284,11 @@ class block_forumfeed extends block_base {
 
         // For popular discussion.
         if (property_exists($data, 'poststhisweek')) {
+            $course = new stdClass();
+            $course->id = $data->courseid;
+            $template->courseimage = course_summary_exporter::get_course_image($course);
             $template->popular = $data->poststhisweek;
-            $template->date = date('g:ia · jS F', $data->modified);
+            $template->date = date('jS F', $data->modified);
         }
 
         return $template;

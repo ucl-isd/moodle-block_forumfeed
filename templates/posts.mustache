@@ -19,13 +19,35 @@
         "post": [
             {
                 "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+                "coursename": "Example course",
                 "userpicture": "<span class=\"userinitials size-64\">JD</span>",
                 "username": "Jane Doe",
                 "role": "Teacher",
                 "url": "/mod/forum/discuss.php?d=1#p1",
-                "title": "My forum post title",
-                "date": "6:30pm - 13th October",
+                "title": "Welcome to the course",
+                "linkauthor": "by Jane Doe, Teacher",
+                "date": "13th October",
                 "popular": 3
+            },
+            {
+                "coursename": "Example course",
+                "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+                "username": "Jane Doe",
+                "role": "Teacher",
+                "url": "/mod/forum/discuss.php?d=2#p2",
+                "title": "Question about the course",
+                "linkauthor": "by Jane Doe, Teacher",
+                "date": "2 hours ago"
+            },
+            {
+                "coursename": "Another course",
+                "userpicture": "<span class=\"userinitials size-64\">AS</span>",
+                "username": "Alex Smith",
+                "role": "",
+                "url": "/mod/forum/discuss.php?d=3#p3",
+                "title": "Upcoming discussion",
+                "linkauthor": "by Alex Smith",
+                "date": "1 day ago"
             }
         ]
     }
@@ -33,18 +55,34 @@
 
 <p>{{#str}} description,  block_forumfeed {{/str}}</p>
 <div class="row">
-{{#post}}
-    <div class="col-12 col-sm-6 col-md-3 {{#popular}} col-md-6 {{/popular}} mb-1 p-2">
-        {{> block_forumfeed/post }}
-    </div>
-{{/post}}
-
-{{! No posts message. }}
-{{^post}}
+    {{! Recent posts.}}
     <div class="col">
-        <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
+        <div class="row">
+            {{#post}}
+                {{^popular}}
+                    <div class="col-12 col-md-6 mb-1 p-2">
+                        {{> block_forumfeed/post }}
+                    </div>
+                {{/popular}}
+            {{/post}}
+        </div>
     </div>
-{{/post}}
+
+     {{! Popular post.}}
+    {{#post}}
+        {{#popular}}
+            <div class="col-12 col-md-4 mb-1 p-2">
+                {{> block_forumfeed/popular_post }}
+            </div>
+        {{/popular}}
+    {{/post}}
+
+    {{! No posts message. }}
+    {{^post}}
+        <div class="col">
+            <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
+        </div>
+    {{/post}}
 
     {{! Link to all forum posts by user. }}
     <div class="col-12 text-end mt-2 me-3">
