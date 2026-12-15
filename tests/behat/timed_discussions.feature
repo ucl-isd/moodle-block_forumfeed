@@ -26,5 +26,5 @@ Feature: Forum activity respects discussion display periods
       | forumfeed | System       | 1         | my-index        | side-post     |
     When I log in as "student1"
     Then I should see "Discussion no restriction" in the "Forum activity" "block"
-    And I should not see "Discussion not yet visible" in the "Forum activity" "block"
+    But I should not see "Discussion not yet visible" in the "Forum activity" "block"
     And I should not see "Discussion no longer visible" in the "Forum activity" "block"
