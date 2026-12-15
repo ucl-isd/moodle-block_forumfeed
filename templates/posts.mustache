@@ -16,6 +16,7 @@
 
     Example context (json):
     {
+        "hasrecentposts": true,
         "post": [
             {
                 "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
@@ -56,6 +57,7 @@
 <p>{{#str}} description,  block_forumfeed {{/str}}</p>
 <div class="row">
     {{! Recent posts.}}
+    {{#hasrecentposts}}
     <div class="col">
         <div class="row">
             {{#post}}
@@ -67,6 +69,7 @@
             {{/post}}
         </div>
     </div>
+    {{/hasrecentposts}}
 
      {{! Popular post.}}
     {{#post}}

@@ -150,6 +150,7 @@ class block_forumfeed extends block_base {
 
             // Recent posts.
             $posts = $this->recent_posts($visiblediscussions);
+            $template->hasrecentposts = !empty($posts);
             foreach ($posts as $post) {
                 $template->post[] = $this->forum_post($post);
             }
