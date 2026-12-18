@@ -1,7 +1,51 @@
 .block_forumfeed {
+    .forum-feed-layout {
+        /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+        container-name: forumfeed;
+        /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+        container-type: inline-size;
+    }
+
+    .forum-feed-posts {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+        > :only-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .forum-feed-recent {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-content: start;
+    }
+
+    .forum-feed-user-details {
+        min-width: 0;
+    }
+
     .bg-cover {
         background-size: cover;
         background-position: center;
+    }
+
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    @container forumfeed (max-width: 800px) {
+        .forum-feed-posts {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .forum-feed-recent {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    @container forumfeed (max-width: 400px) {
+        .forum-feed-posts {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 
     .forum-feed-card-avatar {

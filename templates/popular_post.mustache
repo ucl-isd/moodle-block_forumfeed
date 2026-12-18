@@ -29,7 +29,7 @@
     }
 
 }}
-<div class="forum-feed-card forum-feed-card-popular position-relative d-flex flex-column bg-white">
+<div class="forum-feed-card forum-feed-card-popular position-relative d-flex flex-column my-3">
     {{! Poster. }}
     <div class="overflow-hidden bg-light" style="height: 140px;">
         <div class="forum-feed-card-image bg-cover h-100"
@@ -42,7 +42,7 @@
             style="width: 4rem; height: 4rem; margin-top: -1.5rem;" aria-hidden="true">
             {{{userpicture}}}
         </div>
-        <div class="pt-2">
+        <div class="forum-feed-user-details pt-2">
             <div class="d-flex align-items-center gap-2">
                 <span class="line-clamp-1">{{username}}</span>
                 {{#role}}
@@ -52,7 +52,7 @@
         </div>
     </div>
 
-    <div class="p-3 pt-1">
+    <div class="p-3 pt-1 pb-1">
         {{! Popular tag. }}
         <div class="pt-2">
             <span class="badge rounded-pill text-bg-success">
