@@ -1,0 +1,79 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_forumfeed/popular_post
+
+    Example context (json):
+    {
+        "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+        "coursename": "Example course",
+        "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+        "username": "Jane Doe",
+        "role": "Teacher",
+        "url": "/mod/forum/discuss.php?d=1#p1",
+        "title": "Welcome to the course",
+        "linkauthor": "by Jane Doe, Teacher",
+        "date": "13th October",
+        "popular": 3
+    }
+
+}}
+<div class="forum-feed-card forum-feed-card-popular position-relative d-flex flex-column my-3">
+    {{! Poster. }}
+    <div class="overflow-hidden bg-light" style="height: 140px;">
+        <div class="forum-feed-card-image bg-cover h-100"
+            {{#courseimage}}style="background-image: url({{courseimage}});"{{/courseimage}}></div>
+    </div>
+
+    {{! Avatar and user details. }}
+    <div class="d-flex px-3 gap-2">
+        <div class="forum-feed-card-avatar flex-shrink-0"
+            style="width: 4rem; height: 4rem; margin-top: -1.5rem;" aria-hidden="true">
+            {{{userpicture}}}
+        </div>
+        <div class="forum-feed-user-details pt-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="line-clamp-1">{{username}}</span>
+                {{#role}}
+                <span class="badge rounded-pill text-bg-primary">{{ role }}</span>
+                {{/role}}
+            </div>
+        </div>
+    </div>
+
+    <div class="p-3 pt-1 pb-1">
+        {{! Popular tag. }}
+        <div class="pt-2">
+            <span class="badge rounded-pill text-bg-success">
+                <i class="fa-solid fa-arrow-trend-up me-1" aria-hidden="true"></i>
+                {{#str}} popular, block_forumfeed {{/str}}
+            </span>
+            <span class="small"> {{#str}} poststhisweek, block_forumfeed, {{popular}} {{/str}}</span>
+        </div>
+
+        {{! Forum post link. }}
+        <div class="py-2">
+            <a class="line-clamp-2 stretched-link" href="{{ url }}">
+                {{ title }}
+                <span class="visually-hidden">{{ linkauthor }}</span>
+            </a>
+        </div>
+
+       <div class="line-clamp-1 small text-muted">
+            <span class="timedate">{{{date}}}</span>
+            ·
+            {{{coursename}}}
+        </div>
+    </div>
+</div>

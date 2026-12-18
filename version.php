@@ -26,6 +26,6 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_forumfeed';
 $plugin->release = '0.1.0';
-$plugin->version = 2024090301;
-$plugin->requires = 2022112800;
+$plugin->version = 2026121100;
+$plugin->requires = 2026100500;
 $plugin->maturity = MATURITY_ALPHA;

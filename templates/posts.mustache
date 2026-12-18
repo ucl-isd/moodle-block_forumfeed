@@ -12,38 +12,83 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template blocks_forumfeed/posts
+    @template block_forumfeed/posts
 
     Example context (json):
     {
-        "popular": false,
+        "hasrecentposts": true,
         "post": [
             {
-                "course": "My ace course"
+                "courseimage": "/pluginfile.php/123/course/overviewfiles/course.jpg",
+                "coursename": "Example course",
+                "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+                "username": "Jane Doe",
+                "role": "Teacher",
+                "url": "/mod/forum/discuss.php?d=1#p1",
+                "title": "Welcome to the course",
+                "linkauthor": "by Jane Doe, Teacher",
+                "date": "13th October",
+                "popular": 3
+            },
+            {
+                "coursename": "Example course",
+                "userpicture": "<span class=\"userinitials size-64\">JD</span>",
+                "username": "Jane Doe",
+                "role": "Teacher",
+                "url": "/mod/forum/discuss.php?d=2#p2",
+                "title": "Question about the course",
+                "linkauthor": "by Jane Doe, Teacher",
+                "date": "2 hours ago"
+            },
+            {
+                "coursename": "Another course",
+                "userpicture": "<span class=\"userinitials size-64\">AS</span>",
+                "username": "Alex Smith",
+                "role": "",
+                "url": "/mod/forum/discuss.php?d=3#p3",
+                "title": "Upcoming discussion",
+                "linkauthor": "by Alex Smith",
+                "date": "1 day ago"
             }
         ]
     }
 }}
 
 <p>{{#str}} description,  block_forumfeed {{/str}}</p>
-<div class="row">
-{{#post}}
-    <div class="col-12 col-sm-6 col-md-3 {{#popular}} col-md-6 {{/popular}} mb-1 p-2">
-        {{> block_forumfeed/post }}
-    </div>
-{{/post}}
+<div class="forum-feed-layout">
+    <div class="forum-feed-posts gap-2">
+        {{! Recent posts.}}
+        {{#hasrecentposts}}
+        <div class="forum-feed-recent column-gap-2">
+            {{#post}}
+                {{^popular}}
+                    {{> block_forumfeed/post }}
+                {{/popular}}
+            {{/post}}
+        </div>
+        {{/hasrecentposts}}
 
-{{! No posts message. }}
-{{^post}}
-    <div class="col">
-        <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
-    </div>
-{{/post}}
-</div>
+        {{! Popular post.}}
+        {{#post}}
+            {{#popular}}
+            <div class="forum-feed-popular">
+                {{> block_forumfeed/popular_post }}
+            </div>
+            {{/popular}}
+        {{/post}}
 
-{{! Link to all forum posts by user. }}
-<div class="text-right mt-3">
-    <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="h5 font-weight-bold text-dark">
-        <i class="fa-solid fa-circle-arrow-right mr-2" aria-hidden="true"></i>{{#str}} viewyourforumposts,  block_forumfeed {{/str}}
-    </a>
+        {{! No posts message. }}
+        {{^post}}
+        <div>
+            <p>{{#str}} noposts, block_forumfeed {{/str}}</p>
+        </div>
+        {{/post}}
+    </div>
+
+    {{! Link to all forum posts by user. }}
+    <div class="text-end mt-2 me-3">
+        <a href="{{{ config.wwwroot }}}/mod/forum/user.php" class="d-inline-flex align-items-center">
+            {{#str}} viewyourforumposts,  block_forumfeed {{/str}}<i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>
+        </a>
+    </div>
 </div>

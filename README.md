@@ -4,6 +4,8 @@ The Forum activity block gives you an overview of what people are talking about 
 
 The block will only show standard Moodle forums and will not include posts from alternative forum plugins such as Advanced forums.  
 
+Requires Moodle 5.3 or later.
+
 ## Installing via uploaded ZIP file ##
 
 1. Log in to your Moodle site as an admin and go to _Site administration >
