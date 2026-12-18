@@ -25,11 +25,6 @@
         min-width: 0;
     }
 
-    .bg-cover {
-        background-size: cover;
-        background-position: center;
-    }
-
     /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
     @container forumfeed (max-width: 800px) {
         .forum-feed-posts {
@@ -54,5 +49,10 @@
             width: 100%;
             height: 100%;
         }
+    }
+
+    .bg-cover {
+        background-size: cover;
+        background-position: center;
     }
 }
